@@ -1,0 +1,12 @@
+# Python stuff
+__pycache__/
+.venv/
+*.pyc
+.env
+Backend/uploads/
+Backend/finance.db
+
+# Frontend stuff
+frontend/node_modules/
+frontend/build/
+.DS_Store
