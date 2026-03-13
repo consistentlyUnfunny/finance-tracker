@@ -10,6 +10,7 @@ import os
 import time
 from typing import Optional
 from datetime import date as py_date
+from enums import AiModel
 
 # Pydantic model
 from pydantic import BaseModel
@@ -100,13 +101,13 @@ async def upload_receipt(file: UploadFile = File(...)):
     # AI Extraction
     b64_image = encode_image(file_path)
     
-    print("Trying on nemotron")
-    ai_result = analyse_receipt(b64_image, ext, model_name="nvidia/nemotron-nano-12b-v2-vl:free")
+    # Cloud
+    # print("Trying on nemotron")
+    # ai_result = analyse_receipt(b64_image, ext, model_name="nvidia/nemotron-nano-12b-v2-vl:free")
 
-    if ai_result is None or "error" in ai_result:
-        print(f"Primary AI failed, retrying with Gemini...")
-        time.sleep(2)  
-        ai_result = analyse_receipt(b64_image, ext, model_name="google/gemini-2.0-flash-exp:free")
+    # Local
+    print(f"Trying local hosted model, ministral")
+    ai_result = analyse_receipt(b64_image, AiModel.MINISTRAL, ext)
 
     # Error Handling
     if ai_result is None or "error" in ai_result:
